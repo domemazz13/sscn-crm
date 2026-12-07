@@ -1,0 +1,752 @@
+[
+ {
+  "name": "SGAM S.P.A",
+  "cats": [
+   "PRINCIPAL PARTNER"
+  ],
+  "notes": "TRANNE GEORGIA",
+  "amount": 2500000,
+  "fin": {
+   "total": 2500000,
+   "cash": 2500000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": false,
+   "comm": "BIANCHINI",
+   "acc": "FERRARO"
+  },
+  "assets": [
+   {
+    "t": "led",
+    "k": "led_italia_1",
+    "q": 9.5
+   },
+   {
+    "t": "led",
+    "k": "led_italia_2",
+    "q": 9.5
+   },
+   {
+    "t": "led",
+    "k": "led_europa_1",
+    "q": 9.5
+   },
+   {
+    "t": "led",
+    "k": "led_europa_2",
+    "q": 9.5
+   },
+   {
+    "t": "led",
+    "k": "led_asia_1",
+    "q": 9.5
+   },
+   {
+    "t": "led",
+    "k": "led_asia_2",
+    "q": 9.5
+   },
+   {
+    "t": "led",
+    "k": "led_america_1",
+    "q": 9.5
+   },
+   {
+    "t": "led",
+    "k": "led_america_2",
+    "q": 9.5
+   },
+   {
+    "t": "led",
+    "k": "virtual_cam_carpet",
+    "q": 2.0
+   },
+   {
+    "t": "hosp_lounge",
+    "k": "posillipo_dom",
+    "q": 15.0
+   }
+  ]
+ },
+ {
+  "name": "ELECTRONIC ARTS INC",
+  "cats": [
+   "GLOBAL PARTNER"
+  ],
+  "contact": "Daniele Mele",
+  "email": "dmele@ea.com",
+  "amount": 2000000,
+  "fin": {
+   "total": 2000000,
+   "cash": 2000000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": true,
+   "comm": "BIANCHINI",
+   "acc": "MONTEZEMOLO"
+  },
+  "assets": [
+   {
+    "t": "led",
+    "k": "led_italia_1",
+    "q": 3.0
+   },
+   {
+    "t": "led",
+    "k": "led_italia_2",
+    "q": 3.0
+   }
+  ]
+ },
+ {
+  "name": "TRENTINO MARKETING/APT VAL DI SOLE",
+  "cats": [
+   "OFFICIAL PARTNER"
+  ],
+  "amount": 917000,
+  "fin": {
+   "total": 917000,
+   "cash": 917000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": false,
+   "comm": "BIANCHINI",
+   "acc": "MINICHINO"
+  },
+  "assets": [
+   {
+    "t": "led",
+    "k": "led_italia_1",
+    "q": 2.0
+   },
+   {
+    "t": "hosp_lounge",
+    "k": "posillipo_dom",
+    "q": 6.0
+   }
+  ]
+ },
+ {
+  "name": "INFRONT",
+  "cats": [
+   "LIBERA"
+  ],
+  "amount": 1200000,
+  "fin": {
+   "total": 1200000,
+   "cash": 1150000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 50000,
+   "esc": false,
+   "comm": "CARLUCCI",
+   "acc": null
+  },
+  "assets": [
+   {
+    "t": "hosp_lounge",
+    "k": "champions_dom",
+    "q": 10.0
+   }
+  ]
+ },
+ {
+  "name": "CAFFÈ TORALDO",
+  "cats": [
+   "OFFICIAL PARTNER"
+  ],
+  "amount": 525000,
+  "fin": {
+   "total": 525000,
+   "cash": 525000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": false,
+   "comm": "CARLUCCI",
+   "acc": "D'AVANZO"
+  },
+  "assets": [
+   {
+    "t": "led",
+    "k": "led_italia_1",
+    "q": 3.0
+   },
+   {
+    "t": "led",
+    "k": "led_italia_2",
+    "q": 3.0
+   },
+   {
+    "t": "led",
+    "k": "led_lineup",
+    "q": 1.0
+   }
+  ]
+ },
+ {
+  "name": "SOCIOS TECHNOLOGIES AG",
+  "cats": [
+   "GLOBAL PARTNER"
+  ],
+  "amount": 500000,
+  "fin": {
+   "total": 500000,
+   "cash": 500000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": false,
+   "comm": "BIANCHINI",
+   "acc": "D'AVANZO"
+  },
+  "assets": [
+   {
+    "t": "led",
+    "k": "led_italia_1",
+    "q": 2.0
+   },
+   {
+    "t": "led",
+    "k": "led_italia_2",
+    "q": 2.0
+   },
+   {
+    "t": "hosp_lounge",
+    "k": "executive_dom",
+    "q": 8.0
+   }
+  ]
+ },
+ {
+  "name": "NVP S.P.A",
+  "cats": [
+   "OFFICIAL SUPPLIER"
+  ],
+  "amount": 140000,
+  "fin": {
+   "total": 140000,
+   "cash": 140000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": false,
+   "comm": "CARLUCCI",
+   "acc": null
+  },
+  "assets": [
+   {
+    "t": "led",
+    "k": "led_italia_2",
+    "q": 0.5
+   }
+  ]
+ },
+ {
+  "name": "COCA COLA HBC/SERVICES",
+  "cats": [
+   "PRINCIPAL PARTNER"
+  ],
+  "amount": 1000000,
+  "fin": {
+   "total": 1000000,
+   "cash": 1000000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": false,
+   "comm": "BIANCHINI",
+   "acc": null
+  },
+  "assets": [
+   {
+    "t": "led",
+    "k": "led_italia_1",
+    "q": 3.0
+   },
+   {
+    "t": "led",
+    "k": "led_italia_2",
+    "q": 3.0
+   },
+   {
+    "t": "hosp_lounge",
+    "k": "box_heineken",
+    "q": 20.0
+   }
+  ]
+ },
+ {
+  "name": "BPER BANCA",
+  "cats": [
+   "OFFICIAL PARTNER"
+  ],
+  "amount": 500000,
+  "fin": {
+   "total": 500000,
+   "cash": 500000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": false,
+   "comm": "BIANCHINI",
+   "acc": null
+  },
+  "assets": [
+   {
+    "t": "led",
+    "k": "led_italia_1",
+    "q": 3.0
+   },
+   {
+    "t": "led",
+    "k": "led_italia_2",
+    "q": 3.0
+   }
+  ]
+ },
+ {
+  "name": "NGM",
+  "cats": [
+   "LICENZA",
+   "OFFICIAL SUPPLIER"
+  ],
+  "amount": 1650000,
+  "fin": {
+   "total": 1650000,
+   "cash": 1150000,
+   "merce": 500000,
+   "lic": 0,
+   "passivo": 0,
+   "esc": false,
+   "comm": "CARLUCCI",
+   "acc": null
+  },
+  "assets": [
+   {
+    "t": "led",
+    "k": "led_italia_1",
+    "q": 6.0
+   },
+   {
+    "t": "led",
+    "k": "led_italia_2",
+    "q": 10.0
+   },
+   {
+    "t": "hosp_lounge",
+    "k": "posillipo_dom",
+    "q": 6.0
+   }
+  ]
+ },
+ {
+  "name": "ITALFRUTTA DI MANNO",
+  "cats": [
+   "BUSINESS PARTNER"
+  ],
+  "amount": 174000,
+  "fin": {
+   "total": 174000,
+   "cash": 174000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": false,
+   "comm": "CARLUCCI",
+   "acc": null
+  },
+  "assets": [
+   {
+    "t": "led",
+    "k": "led_italia_1",
+    "q": 1.0
+   },
+   {
+    "t": "led",
+    "k": "led_italia_2",
+    "q": 1.0
+   },
+   {
+    "t": "hosp_lounge",
+    "k": "posillipo_dom",
+    "q": 4.0
+   }
+  ]
+ },
+ {
+  "name": "KAPWA DIGITAL ASSETS CORP",
+  "cats": [
+   "OFFICIAL PARTNER"
+  ],
+  "amount": 1500000,
+  "fin": {
+   "total": 1500000,
+   "cash": 1500000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": false,
+   "comm": "BIANCHINI",
+   "acc": null
+  },
+  "assets": [
+   {
+    "t": "led",
+    "k": "led_italia_1",
+    "q": 3.0
+   },
+   {
+    "t": "led",
+    "k": "led_italia_2",
+    "q": 3.0
+   },
+   {
+    "t": "led",
+    "k": "led_europa_1",
+    "q": 3.0
+   },
+   {
+    "t": "led",
+    "k": "led_europa_2",
+    "q": 3.0
+   },
+   {
+    "t": "led",
+    "k": "led_asia_1",
+    "q": 3.0
+   },
+   {
+    "t": "led",
+    "k": "led_asia_2",
+    "q": 3.0
+   },
+   {
+    "t": "led",
+    "k": "led_america_1",
+    "q": 3.0
+   },
+   {
+    "t": "led",
+    "k": "led_america_2",
+    "q": 3.0
+   }
+  ]
+ },
+ {
+  "name": "PASTIFICIO LUCIO GAROFALO SPA",
+  "cats": [
+   "OFFICIAL PARTNER"
+  ],
+  "amount": 1000000,
+  "fin": {
+   "total": 1000000,
+   "cash": 1000000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": true,
+   "comm": "CARLUCCI",
+   "acc": null
+  },
+  "assets": [
+   {
+    "t": "led",
+    "k": "led_italia_1",
+    "q": 4.0
+   },
+   {
+    "t": "led",
+    "k": "led_italia_2",
+    "q": 4.0
+   },
+   {
+    "t": "led",
+    "k": "led_europa_1",
+    "q": 4.0
+   },
+   {
+    "t": "led",
+    "k": "led_europa_2",
+    "q": 4.0
+   },
+   {
+    "t": "led",
+    "k": "led_asia_1",
+    "q": 4.0
+   },
+   {
+    "t": "led",
+    "k": "led_asia_2",
+    "q": 4.0
+   },
+   {
+    "t": "led",
+    "k": "led_america_1",
+    "q": 4.0
+   },
+   {
+    "t": "led",
+    "k": "led_america_2",
+    "q": 4.0
+   },
+   {
+    "t": "hosp_lounge",
+    "k": "posillipo_dom",
+    "q": 4.0
+   }
+  ]
+ },
+ {
+  "name": "TRENITALIA",
+  "cats": [
+   "OFFICIAL PARTNER"
+  ],
+  "amount": 950000,
+  "fin": {
+   "total": 950000,
+   "cash": 950000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": false,
+   "comm": "CARLUCCI",
+   "acc": null
+  },
+  "assets": [
+   {
+    "t": "led",
+    "k": "led_italia_1",
+    "q": 4.0
+   },
+   {
+    "t": "led",
+    "k": "led_italia_2",
+    "q": 4.0
+   },
+   {
+    "t": "hosp_lounge",
+    "k": "honour_dom",
+    "q": 6.0
+   }
+  ]
+ },
+ {
+  "name": "VILLANI",
+  "cats": [
+   "BUSINESS PARTNER"
+  ],
+  "amount": 215000,
+  "fin": {
+   "total": 215000,
+   "cash": 215000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": false,
+   "comm": "CARLUCCI",
+   "acc": null
+  },
+  "assets": [
+   {
+    "t": "led",
+    "k": "led_italia_1",
+    "q": 1.0
+   },
+   {
+    "t": "led",
+    "k": "led_italia_2",
+    "q": 1.0
+   },
+   {
+    "t": "led",
+    "k": "led_pregara",
+    "q": 2.0
+   }
+  ]
+ },
+ {
+  "name": "ALE HOLDING SRL",
+  "cats": [
+   "BUSINESS PARTNER"
+  ],
+  "amount": 130000,
+  "fin": {
+   "total": 130000,
+   "cash": 130000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": false,
+   "comm": "CARLUCCI",
+   "acc": null
+  },
+  "assets": [
+   {
+    "t": "hosp_lounge",
+    "k": "honour_dom",
+    "q": 4.0
+   }
+  ]
+ },
+ {
+  "name": "ORTOPEDIA MERIDIONALE SALVIO ZUNGRI SRL",
+  "cats": [
+   "OFFICIAL SUPPLIER"
+  ],
+  "amount": 110000,
+  "fin": {
+   "total": 110000,
+   "cash": 110000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": false,
+   "comm": "CARLUCCI",
+   "acc": null
+  },
+  "assets": [
+   {
+    "t": "hosp_lounge",
+    "k": "posillipo_dom",
+    "q": 2.0
+   }
+  ]
+ },
+ {
+  "name": "DF MOTOR ITALIA SRL",
+  "cats": [
+   "GLOBAL PARTNER"
+  ],
+  "amount": 1822000,
+  "fin": {
+   "total": 1822000,
+   "cash": 1822000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": false,
+   "comm": "CARLUCCI",
+   "acc": null
+  },
+  "assets": [
+   {
+    "t": "led",
+    "k": "led_italia_1",
+    "q": 3.0
+   },
+   {
+    "t": "led",
+    "k": "led_italia_2",
+    "q": 3.0
+   },
+   {
+    "t": "led",
+    "k": "led_europa_1",
+    "q": 5.0
+   },
+   {
+    "t": "led",
+    "k": "led_europa_2",
+    "q": 5.0
+   },
+   {
+    "t": "led",
+    "k": "led_asia_1",
+    "q": 5.0
+   },
+   {
+    "t": "led",
+    "k": "led_asia_2",
+    "q": 5.0
+   },
+   {
+    "t": "led",
+    "k": "led_america_1",
+    "q": 5.0
+   },
+   {
+    "t": "led",
+    "k": "led_america_2",
+    "q": 5.0
+   },
+   {
+    "t": "led",
+    "k": "led_lineup",
+    "q": 2.0
+   }
+  ]
+ },
+ {
+  "name": "XTB S.A.",
+  "cats": [
+   "GLOBAL PARTNER"
+  ],
+  "amount": 1100000,
+  "fin": {
+   "total": 1100000,
+   "cash": 1100000,
+   "merce": 0,
+   "lic": 0,
+   "passivo": 0,
+   "esc": false,
+   "comm": null,
+   "acc": null
+  },
+  "assets": [
+   {
+    "t": "led",
+    "k": "led_italia_1",
+    "q": 3.0
+   },
+   {
+    "t": "led",
+    "k": "led_italia_2",
+    "q": 3.0
+   },
+   {
+    "t": "led",
+    "k": "led_europa_1",
+    "q": 5.0
+   },
+   {
+    "t": "led",
+    "k": "led_europa_2",
+    "q": 5.0
+   },
+   {
+    "t": "led",
+    "k": "led_asia_1",
+    "q": 5.0
+   },
+   {
+    "t": "led",
+    "k": "led_asia_2",
+    "q": 5.0
+   },
+   {
+    "t": "led",
+    "k": "led_america_1",
+    "q": 5.0
+   },
+   {
+    "t": "led",
+    "k": "led_america_2",
+    "q": 5.0
+   },
+   {
+    "t": "hosp_lounge",
+    "k": "posillipo_dom",
+    "q": 8.0
+   },
+   {
+    "t": "hosp_lounge",
+    "k": "nisida_dom",
+    "q": 6.0
+   }
+  ]
+ }
+]
