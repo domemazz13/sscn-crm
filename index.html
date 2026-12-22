@@ -11137,6 +11137,7 @@ html body #lead-modal #m-website, html body #lead-modal #m-logo-url { display: n
           <div style="color:#9FB0C7;font-size:12px;" id="lm-logo-caption">Carica file PNG/JPG/SVG max 500 KB.</div>
         </div>
         <input type="file" id="lm-logo-file" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="padding:10px;color:#FFF;width:100%;background:#122849;border:1px solid #334A6B;border-radius:8px;" />
+        <div id="lm-logo-paste-zone" tabindex="0" style="margin-top:10px;padding:14px;background:#0B1C2E;border:2px dashed #334A6B;border-radius:8px;color:#9FB0C7;text-align:center;font-size:13px;cursor:pointer;outline:none;">📋 Incolla qui un'immagine (Cmd+V / Ctrl+V) o trascinala in questo riquadro</div>
         <button type="button" id="lm-logo-remove" style="display:none;margin-top:10px;background:transparent;color:#F05454;border:1px solid #F05454;padding:7px 14px;border-radius:6px;font-size:11px;cursor:pointer;">Rimuovi logo</button>
       </div>
     `;
@@ -11158,7 +11159,71 @@ html body #lead-modal #m-website, html body #lead-modal #m-logo-url { display: n
     }
     window._lmUpdateLogoPreview = updatePreview;
 
+    // Handler condiviso tra file-input, paste e drop
+    async function _handleLogoFile(file, source) {
+      if (!file) return;
+      if (!/^image\//.test(file.type)) { alert('Il contenuto incollato non è un\'immagine.'); return; }
+      if (file.size > 500*1024) {
+        alert('Immagine troppo grande ('+Math.round(file.size/1024)+' KB). Massimo 500 KB.');
+        return;
+      }
+      const reader = new FileReader();
+      await new Promise((resolve) => { reader.onload = resolve; reader.readAsDataURL(file); });
+      const dataUrl = reader.result;
+      window.__LM_PENDING_LOGO = dataUrl;
+      updatePreview(dataUrl);
+      try {
+        const leadId = (typeof editingLeadId !== 'undefined' && editingLeadId) ? editingLeadId : (window.__CURRENT_LEAD_ID || null);
+        if (leadId && window.sb) {
+          const { error } = await window.sb.from('leads').update({ logo_url: dataUrl }).eq('id', leadId);
+          if (error) { alert('Errore salvataggio logo: ' + error.message); return; }
+          if (typeof leads !== 'undefined') {
+            const idx = leads.findIndex(x => x.id === leadId);
+            if (idx >= 0) leads[idx].logo_url = dataUrl;
+          }
+          try { if (typeof render === 'function') render(); } catch(e){}
+        }
+      } catch(e) { console.warn('logo save err', e); }
+    }
+
+    // File input classico
     document.getElementById('lm-logo-file').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      _handleLogoFile(file, 'file');
+      e.target.value = '';
+    });
+
+    // Paste zone: paste e drag&drop
+    const pasteZone = document.getElementById('lm-logo-paste-zone');
+    if (pasteZone) {
+      const onPaste = (ev) => {
+        const items = ev.clipboardData && ev.clipboardData.items;
+        if (!items) return;
+        for (const it of items) {
+          if (it.kind === 'file' && it.type.startsWith('image/')) {
+            ev.preventDefault();
+            _handleLogoFile(it.getAsFile(), 'paste');
+            return;
+          }
+        }
+      };
+      // Listener sia sulla zona che su tutto il modal lead (così funziona anche se focus è altrove)
+      pasteZone.addEventListener('paste', onPaste);
+      document.getElementById('lead-modal')?.addEventListener('paste', onPaste);
+      pasteZone.addEventListener('click', () => pasteZone.focus());
+      pasteZone.addEventListener('dragover', (e) => { e.preventDefault(); pasteZone.style.borderColor = '#00A3DE'; pasteZone.style.background = '#122849'; });
+      pasteZone.addEventListener('dragleave', () => { pasteZone.style.borderColor = '#334A6B'; pasteZone.style.background = '#0B1C2E'; });
+      pasteZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        pasteZone.style.borderColor = '#334A6B'; pasteZone.style.background = '#0B1C2E';
+        const f = e.dataTransfer?.files?.[0];
+        if (f) _handleLogoFile(f, 'drop');
+      });
+    }
+
+    // (vecchia path non più usata — mantengo per sicurezza, ma la commentata-out)
+    if (false) document.getElementById('lm-logo-file').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       if (file.size > 500*1024) {
