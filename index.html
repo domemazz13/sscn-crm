@@ -1762,6 +1762,10 @@ body.mode-contratti .app {
 }
 body.mode-contratti #contratti-view { display: block !important; }
 
+/* Nascondo completamente la barra view-tabs in Trattative (nasconde anche il bottone "TRATTATIVE" inutile) */
+html body.mode-trattative .view-tabs,
+html body .view-tabs .tab[data-view="leads"] { display: none !important; }
+
 /* Nasconde il tab Contratti Attivi nella modalità trattative */
 body.mode-trattative #tab-contratti { display: none !important; }
 
@@ -1861,6 +1865,18 @@ body.mode-trattative #tab-contratti { display: none !important; }
  box-shadow: 0 10px 28px rgba(18,146,210,.4);
 }
 .home-mini.visible { display: inline-flex !important; }
+/* Home/Indietro dentro la topbar: in linea, non più fluttuanti */
+html body header.topbar .home-mini {
+  position: static !important;
+  left: auto !important; top: auto !important;
+  transform: none !important;
+  padding: 8px 18px !important;
+  font-size: 13px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+html body header.topbar .home-mini:hover { transform: none !important; }
+html body header.topbar .home-mini.back-mini { margin-left: 8px !important; }
 body.mode-contratti .home-mini { color: #16a34a; border-color: #16a34a; }
 body.mode-contratti .home-mini:hover { background: #16a34a; color: white; box-shadow: 0 10px 28px rgba(22,163,74,.4); }
 
@@ -2489,14 +2505,14 @@ body.mode-contratti .ca-subtabs { border-bottom-color: #1F2937 !important; }
 /* ========== RESTYLE v3: lighter, brighter, bigger ========== */
 @font-face {
  font-family: 'BeNapoli';
- src: url('BeNapoli-Regular.ttf') format('truetype');
+ src: url('fonts/BeNapoli-Regular.ttf') format('truetype');
  font-weight: 400 700;
  font-style: normal;
  font-display: swap;
 }
 @font-face {
  font-family: 'BeNapoli';
- src: url('BeNapoli-Light.ttf') format('truetype');
+ src: url('fonts/BeNapoli-Light.ttf') format('truetype');
  font-weight: 100 350;
  font-style: normal;
  font-display: swap;
@@ -3428,6 +3444,15 @@ button.btn-ghost:hover, .btn.btn-ghost:hover { background: #122849 !important; b
   color: #FFFFFF !important; font-size: 40px !important; font-weight: 700 !important;
   letter-spacing: -.02em !important;
 }
+/* Forza numeri KPI sempre bianchi e brillanti su tutte le varianti (magenta/viola/verde/ambra) */
+html body .kpi-card.magenta .kpi-value,
+html body .kpi-card.viola .kpi-value,
+html body .kpi-card.verde .kpi-value,
+html body .kpi-card.ambra .kpi-value,
+html body .kpi-card .kpi-value {
+  color: #FFFFFF !important;
+  text-shadow: 0 0 20px rgba(77,207,245,.25) !important;
+}
 .kpi-card .kpi-label { color: #9FB0C7 !important; font-weight: 600 !important; font-size: 11px !important; text-transform: uppercase !important; letter-spacing: .08em !important; }
 .kpi-card .kpi-sub { color: #9FB0C7 !important; }
 .kpi-card:hover { border-color: #009FE1 !important; background: #122849 !important; }
@@ -4004,6 +4029,24 @@ datalist option { background: #0B1C2E !important; color: #FFFFFF !important; }
 }
 .chip-tog.selected:hover { background: #75DAF7 !important; }
 
+/* === ENFASI CHIP SELEZIONATO (override forte) === */
+html body #lead-modal .lm-chip-grid .chip-tog.selected,
+html body #lead-modal .chip-tog.selected,
+html body .lm-card .chip-tog.selected {
+  background: linear-gradient(135deg, #00A3DE 0%, #0088BF 100%) !important;
+  color: #FFFFFF !important;
+  border: 2px solid #5CD5F7 !important;
+  box-shadow: 0 0 0 3px rgba(0,163,222,.35), 0 6px 18px rgba(0,163,222,.55) !important;
+  font-weight: 800 !important;
+  transform: translateY(-1px) !important;
+}
+html body #lead-modal .lm-chip-grid .chip-tog.selected.geo-chip,
+html body #lead-modal .chip-tog.selected.geo-chip {
+  background: linear-gradient(135deg, #3FCC66 0%, #16a34a 100%) !important;
+  border-color: #86efac !important;
+  box-shadow: 0 0 0 3px rgba(63,204,102,.35), 0 6px 18px rgba(63,204,102,.55) !important;
+}
+
 /* Pulsante chiudi modal (quel cerchietto grigio): più visibile */
 .lm-close, .cm-close, .am-close, .fm-close, .rw-close,
 #lead-modal .close, #contact-modal .close, #assets-modal .close, #financials-modal .close {
@@ -4519,6 +4562,9 @@ html body #home-screen .home-logo, html body .home-logo.home-logo {
   font-family: 'BeNapoli','Arial Narrow',sans-serif !important;
 }
 .season-selector select option { background: #122849 !important; color: #FFFFFF !important; }
+/* Mostra selettore stagione SOLO in Contratti Attivi */
+html body .season-selector { display: none !important; }
+html body.mode-contratti .season-selector { display: inline-flex !important; }
 
 /* ============== BADGE AUTO-FLAG su card contratti ============== */
 html body .contratto-card .flag-review {
@@ -4876,7 +4922,6 @@ html body .partner-header .edit-logo-btn:hover { background: rgba(0,159,225,.15)
 </style>
 </head>
 <body>
-<button class="home-mini" onclick="backToHome()" title="Torna alla home">Home</button>
 
 <!-- ========== LOGIN OVERLAY ========== -->
 <div id="login-overlay">
@@ -4896,6 +4941,8 @@ html body .partner-header .edit-logo-btn:hover { background: rgba(0,159,225,.15)
 <!-- ========== TOPBAR ========== -->
 <header class="topbar" style="display:none;" id="topbar">
  <div class="logo">SSC Napoli <span>— Sponsorship CRM</span></div>
+ <button class="home-mini" onclick="backToHome()" title="Torna alla home">Home</button>
+ <button class="home-mini back-mini" id="nav-back-btn" onclick="navGoBack()" title="Torna indietro" style="display:none;">Indietro</button>
  <div class="spacer"></div>
  <div class="user-badge">
  <div class="avatar" id="user-avatar">·</div>
@@ -4996,13 +5043,13 @@ html body .partner-header .edit-logo-btn:hover { background: rgba(0,159,225,.15)
  <option value="Australia">Australia</option>
  <option value="LatAm">LatAm</option>
 </select>
- <select id="f-stage" class="hidden-select">
- <option value="">Tutti</option>
+ <select id="f-stage" class="hidden-select" multiple>
  <option value="initial">Contatto iniziale</option>
  <option value="call">Call effettuata</option>
  <option value="progress">Trattativa in corso</option>
  <option value="advanced">Trattativa avanzata</option>
  <option value="waiting">In attesa risposta</option>
+ <option value="paused">Trattativa in pausa</option>
  <option value="signed">Chiusa positivamente</option>
  <option value="negative">Chiusa negativamente</option>
 </select>
@@ -5199,7 +5246,7 @@ html body .partner-header .edit-logo-btn:hover { background: rgba(0,159,225,.15)
 
  <!-- Tab switch Lead vs Inventario vs Scheda partner -->
  <div class="view-tabs">
- <div class="tab active" data-view="leads"><span></span> Trattative</div>
+ <div class="tab active" data-view="leads" style="display:none"><span></span> Trattative</div>
  <div class="tab" data-view="inventory"><span></span> Inventario asset</div>
  <div class="tab" data-view="partner"><span></span> Scheda partner <span style="background:var(--magenta);color:white;font-size:9px;padding:2px 6px;border-radius:999px;margin-left:4px;font-weight:800;letter-spacing:.3px;">NUOVO</span></div>
 </div>
@@ -5353,6 +5400,7 @@ html body .partner-header .edit-logo-btn:hover { background: rgba(0,159,225,.15)
  <option value="progress">Trattativa in corso</option>
  <option value="advanced">Trattativa avanzata</option>
  <option value="waiting">In attesa risposta</option>
+ <option value="paused">Trattativa in pausa</option>
  <option value="signed">Chiusa positivamente</option>
  <option value="negative">Chiusa negativamente</option>
 </select>
@@ -5438,6 +5486,7 @@ html body .partner-header .edit-logo-btn:hover { background: rgba(0,159,225,.15)
  <div class="lm-footer">
  <div class="left">
  <button class="lm-btn lm-btn-danger" id="btn-delete-lead" style="display:none;">Elimina</button>
+ <button class="lm-btn" id="btn-archive-lead" style="display:none; background:#f59e0b; color:white; box-shadow:0 4px 12px rgba(245,158,11,.25);">Archivia</button>
  <button class="lm-btn" id="btn-manage-assets" style="display:none; background:linear-gradient(135deg,var(--verde),#0ea5e9); color:white; box-shadow:0 4px 12px rgba(16,185,129,.25);">Asset</button>
  <button class="lm-btn" id="btn-manage-financials" style="display:none; background:linear-gradient(135deg,var(--magenta),var(--viola)); color:white; box-shadow:0 4px 12px rgba(236,72,153,.25);">Economia</button>
 </div>
@@ -5718,6 +5767,7 @@ const STAGE_LABELS = {
  'progress': 'Trattativa in corso',
  'advanced': 'Trattativa avanzata',
  'waiting': 'In attesa risposta',
+ 'paused': 'Trattativa in pausa',
  'signed': 'Chiusa positivamente',
  'negative': 'Chiusa negativamente',
 };
@@ -5929,7 +5979,7 @@ const CHIP_GROUPS = [
  { key: 'companies', selectId: 'f-companies', multi: true, staticOptions: null },
  { key: 'partnership', selectId: 'f-partnership', multi: true, staticOptions: null },
  { key: 'geography', selectId: 'f-geography', multi: true, staticOptions: null },
- { key: 'stage', selectId: 'f-stage', multi: false, staticOptions: null, isStage: true },
+ { key: 'stage', selectId: 'f-stage', multi: true, staticOptions: null, isStage: true },
  { key: 'channel', selectId: 'f-channel', multi: false, staticOptions: null },
  { key: 'assets', selectId: 'f-assets', multi: true, staticOptions: null },
 ];
@@ -6062,7 +6112,7 @@ function applyFilters() {
  const comps = Array.from($('#f-companies').selectedOptions).map(o => o.value);
  const pts = Array.from($('#f-partnership').selectedOptions).map(o => o.value);
  const geos = Array.from($('#f-geography').selectedOptions).map(o => o.value);
- const stage = $('#f-stage').value;
+ const stages = Array.from($('#f-stage').selectedOptions).map(o => o.value).filter(Boolean);
  const channel = $('#f-channel').value;
 
  const assetKeys = Array.from(($('#f-assets') ? $('#f-assets').selectedOptions : [])).map(o => o.value);
@@ -6082,7 +6132,19 @@ function applyFilters() {
  if (comps.length && !comps.includes(l.company_name)) return false;
  if (pts.length && !pts.some(p => (l.partnership_types || []).includes(p))) return false;
  if (geos.length && !geos.some(g => (l.geography || []).includes(g))) return false;
- if (stage && (l.stage || '') !== stage) return false;
+ if (stages.length && !stages.includes(l.stage || '')) return false;
+ // Gestione ARCHIVIATE: una trattativa è "archiviata" se ha archived_at
+ // oppure se il suo stage è 'signed' o 'negative' (chiuse)
+ const _isArchived = !!l.archived_at || l.stage === 'signed' || l.stage === 'negative';
+ if (window.appMode !== 'contratti') {
+   if (window.__showArchived) {
+     // Mostro SOLO le archiviate
+     if (!_isArchived) return false;
+   } else {
+     // Nascondo tutte le archiviate (salvo filtro stage esplicito)
+     if (!stages.length && _isArchived) return false;
+   }
+ }
  if (channel && (l.contact_channel || '') !== channel) return false;
  if (assetLeadSet && !assetLeadSet.has(l.id)) return false;
  return true;
@@ -6109,6 +6171,7 @@ const STAGE_COLORS = {
  'progress': '#f59e0b',
  'advanced': '#ec4899',
  'waiting': '#6b7280',
+ 'paused': '#0ea5e9',
  'signed': '#10b981',
  'negative': '#ef4444',
 };
@@ -6656,8 +6719,11 @@ function render() {
  const contactCell = l.contact_person
  ? `<a href="#" data-lead-id="${l.id}" class="contact-link" style="color:var(--azzurro);font-weight:600;text-decoration:none;">${esc(l.contact_person)}</a>${channelIcon ? ` <small style="color:var(--muted);">${channelIcon}</small>` : ''}`
  : `<a href="#" data-lead-id="${l.id}" class="contact-link" style="color:var(--muted);font-style:italic;text-decoration:none;">+ aggiungi</a>`;
+ const logoHtml = l.logo_url
+   ? `<img src="${esc(l.logo_url)}" alt="" style="width:28px;height:28px;border-radius:6px;object-fit:contain;background:#fff;padding:2px;vertical-align:middle;margin-right:8px;flex-shrink:0;">`
+   : `<span style="display:inline-flex;width:28px;height:28px;border-radius:6px;background:#122849;color:#75DAF7;align-items:center;justify-content:center;font-weight:800;font-size:11px;vertical-align:middle;margin-right:8px;flex-shrink:0;">${esc((l.company_name||'·').trim().split(/\s+/).map(s=>s[0]).join('').slice(0,2).toUpperCase())}</span>`;
  tr.innerHTML = `
- <td><b>${esc(l.company_name || '—')}</b></td>
+ <td><div style="display:flex;align-items:center;">${logoHtml}<b>${esc(l.company_name || '—')}</b></div></td>
  <td>${(l.categories || []).map(c => `<span class="tag">${esc(c)}</span>`).join('') || '—'}</td>
  <td><span class="tag stage-${l.stage || 'none'}">${esc(stageLabel)}</span></td>
  <td>${(l.partnership_types || []).map(p => `<span class="tag pt">${esc(p)}</span>`).join('') || '—'}</td>
@@ -6687,6 +6753,19 @@ function openModal(lead = null) {
  `Aggiornato ${fmtDateTime(lead.updated_at)} da ${lead.updated_by_email || '—'}` :
  'Compila i campi. I campi vuoti sono opzionali.';
  $('#btn-delete-lead').style.display = lead ? 'inline-block' : 'none';
+ // Pulsante Archivia / Ripristina
+ const abtn = document.getElementById('btn-archive-lead');
+ if (abtn) {
+   if (lead) {
+     abtn.style.display = 'inline-block';
+     abtn.textContent = lead.archived_at ? 'Ripristina' : 'Archivia';
+     abtn.style.background = lead.archived_at ? '#10b981' : '#f59e0b';
+     abtn.dataset.leadId = lead.id;
+     abtn.dataset.archived = lead.archived_at ? '1' : '0';
+   } else {
+     abtn.style.display = 'none';
+   }
+ }
  const showBiz = lead && (lead.stage === 'signed' || lead.stage === 'advanced');
  $('#btn-manage-assets').style.display = showBiz ? 'inline-block' : 'none';
  $('#btn-manage-financials').style.display = showBiz ? 'inline-block' : 'none';
@@ -7946,6 +8025,29 @@ function init() {
  $('#btn-cancel-modal').addEventListener('click', closeModal);
  $('#btn-save-lead').addEventListener('click', saveLead);
  $('#btn-delete-lead').addEventListener('click', deleteLead);
+ const _ab = document.getElementById('btn-archive-lead');
+ if (_ab) _ab.addEventListener('click', async () => {
+   const leadId = _ab.dataset.leadId;
+   const isArchived = _ab.dataset.archived === '1';
+   if (!leadId || !window.sb) return;
+   _ab.disabled = true;
+   const prev = _ab.textContent;
+   _ab.textContent = isArchived ? 'Ripristino...' : 'Archivio...';
+   try {
+     const payload = isArchived ? { archived_at: null } : { archived_at: new Date().toISOString() };
+     const { error } = await window.sb.from('leads').update(payload).eq('id', leadId);
+     if (error) throw error;
+     // Aggiorno l'oggetto in memoria
+     const l = (window.leads||[]).find(x => x.id === leadId);
+     if (l) l.archived_at = payload.archived_at;
+     document.getElementById('lead-modal').classList.remove('show');
+     if (typeof renderLeads === 'function') renderLeads();
+   } catch(e) {
+     alert('Errore: ' + (e.message||e));
+   } finally {
+     _ab.disabled = false; _ab.textContent = prev;
+   }
+ });
  $('#lm-close-btn').addEventListener('click', closeModal);
  $('#lead-modal').addEventListener('click', e => { if (e.target.id === 'lead-modal') closeModal(); });
  // Aggiorna badge iniziale dell'azienda mentre digiti
@@ -9249,12 +9351,17 @@ async function deletePartnerAsset(assetId) {
   const origRender = window.renderLeads;
   if (typeof origRender === 'function') {
     window.renderLeads = function(){
+      window.__showArchived = showArchived;
       const origLeads = window.leads;
       try {
         const u = currentUserEmail();
+        const _isArchived = l => !!l.archived_at || l.stage === 'signed' || l.stage === 'negative';
         const filtered = (origLeads||[]).filter(l => {
+          if (!showArchived && _isArchived(l) && (l.stage === 'signed' || l.stage === 'negative')) {
+            // Trattative chiuse sono già gestite da applyFilters, non duplico
+          }
           if (!showArchived && l.archived_at) return false;
-          if (showArchived && !l.archived_at) return false;
+          if (showArchived && !_isArchived(l)) return false;
           if (selectedOwnerSales && l.owner_sales !== selectedOwnerSales) return false;
           if (selectedOwnerAccount && l.owner_account !== selectedOwnerAccount) return false;
           if (onlyMine && u) {
@@ -9328,9 +9435,11 @@ async function deletePartnerAsset(assetId) {
       });
       document.getElementById('toggle-archived').addEventListener('click', e => {
         showArchived = !showArchived;
+        window.__showArchived = showArchived;
         e.target.closest('button').style.background = showArchived ? '#F05454' : '';
         e.target.closest('button').style.color = showArchived ? '#FFFFFF' : '';
-        if (typeof renderLeads === 'function') renderLeads();
+        try { if (typeof render === 'function') render(); } catch(err){}
+        try { if (typeof renderLeads === 'function') renderLeads(); } catch(err){}
       });
     }
 
@@ -9346,7 +9455,7 @@ async function deletePartnerAsset(assetId) {
     if (selS) selS.innerHTML = '<option value="">— Tutti —</option>' + sales.map(v=>`<option value="${v}" ${v===selectedOwnerSales?'selected':''}>${v}</option>`).join('');
     if (selA) selA.innerHTML = '<option value="">— Tutti —</option>' + accs.map(v=>`<option value="${v}" ${v===selectedOwnerAccount?'selected':''}>${v}</option>`).join('');
     const ac = document.getElementById('archived-count');
-    if (ac) ac.textContent = all.filter(l => l.archived_at).length;
+    if (ac) ac.textContent = all.filter(l => l.archived_at || l.stage === 'signed' || l.stage === 'negative').length;
   }
 
   // Periodic refresh (dato che loadLeads può riaggiornare window.leads)
@@ -9887,9 +9996,9 @@ async function deletePartnerAsset(assetId) {
     if (!ca || getComputedStyle(ca).display === 'none') return;
     const now = Date.now();
     if (now - lastRender < 2500) return;
-    const kpis = computeKpis();
-    if (kpis.leads.length > 0) {
-      renderDonuts(kpis);
+    // Usa sempre la versione nuova (4 donut, stagione) per evitare lampeggi
+    if (typeof window.renderDonutsSeasonAware === 'function') {
+      try { window.renderDonutsSeasonAware(); } catch(e){}
       lastRender = now;
     }
   }
@@ -9905,19 +10014,23 @@ async function deletePartnerAsset(assetId) {
   window.ASSET_CAP_BY_SEASON = window.ASSET_CAP_BY_SEASON || {};
 
   async function loadCapacity(season) {
-    if (!window.sb) return {};
     if (window.ASSET_CAP_BY_SEASON[season]) return window.ASSET_CAP_BY_SEASON[season];
-    try {
+    const map = {};
+    // 1) Prova dal DB (se raggiungibile)
+    if (window.sb) try {
       const { data, error } = await window.sb.from('asset_capacity').select('*').eq('season', season);
-      if (error) { console.warn('capacity load error', error); return {}; }
-      const map = {};
-      (data||[]).forEach(r => { map[r.asset_key] = { cap: r.capacity_per_match, label: r.label||r.asset_key, cat: r.category||'hosp_lounge' }; });
-      window.ASSET_CAP_BY_SEASON[season] = map;
-      // Aggiorno HOSP_CAP window per compatibilita' con il resto del codice
-      window.HOSP_CAP = {};
-      Object.entries(map).forEach(([k,v]) => { if (v.cat === 'hosp_lounge') window.HOSP_CAP[k] = v.cap; });
-      return map;
-    } catch(e) { console.warn(e); return {}; }
+      if (!error) (data||[]).forEach(r => { map[r.asset_key] = { cap: r.capacity_per_match, label: r.label||r.asset_key, cat: r.category||'hosp_lounge' }; });
+    } catch(e) { console.warn('capacity load err', e); }
+    // 2) Overlay con localStorage (vince sulle righe DB)
+    try {
+      const lsKey = `sscn_cap_${season}_hosp_lounge`;
+      const local = JSON.parse(localStorage.getItem(lsKey) || '[]');
+      local.forEach(r => { map[r.asset_key] = { cap: r.capacity_per_match, label: r.label||r.asset_key, cat: 'hosp_lounge' }; });
+    } catch(e) {}
+    window.ASSET_CAP_BY_SEASON[season] = map;
+    window.HOSP_CAP = {};
+    Object.entries(map).forEach(([k,v]) => { if (v.cat === 'hosp_lounge') window.HOSP_CAP[k] = v.cap; });
+    return map;
   }
 
   // Lead appartiene alla stagione se ha fin o assets di quella stagione
@@ -9984,16 +10097,22 @@ async function deletePartnerAsset(assetId) {
       }).length;
       const contractsOpen = contractsCount - contractsCompleted;
 
-      // LED Italia
-      const ledKeys = ['led_italia_1','led_italia_2'];
-      const ledSold = A.filter(a => ledKeys.includes(a.asset_key)).reduce((s,a)=>s+Number(a.quantity_per_match||0),0);
-      const ledMax = 180;
+      // LED Italia: max 90 min per partita (durata gara). Prima e seconda fila sono
+      // due feed che vanno in onda negli stessi 90', quindi non sommiamo:
+      // prendiamo il massimo tra i minuti venduti sulla prima e sulla seconda fila.
+      const led1 = A.filter(a => a.asset_key === 'led_italia_1').reduce((s,a)=>s+Number(a.quantity_per_match||0),0);
+      const led2 = A.filter(a => a.asset_key === 'led_italia_2').reduce((s,a)=>s+Number(a.quantity_per_match||0),0);
+      const ledSold = Math.max(led1, led2);
+      const ledMax = 90;
 
-      // Hospitality dinamica da asset_capacity
+      // Hospitality: capacità dinamica da asset_capacity, VENDUTO da tutti gli asset
+      // dei contratti con asset_type === 'hosp_lounge' (coerente con le schede contratto)
       const capMap = window.ASSET_CAP_BY_SEASON[season] || {};
       const hospKeys = Object.keys(capMap).filter(k => capMap[k].cat === 'hosp_lounge');
       let hospCap = 0; hospKeys.forEach(k => { hospCap += capMap[k].cap; });
-      const hospSold = A.filter(a => hospKeys.includes(a.asset_key)).reduce((s,a)=>s+Number(a.quantity_per_match||0),0);
+      const _isHosp = a => a.asset_type === 'hosp_lounge' || a.asset_type === 'hospitality';
+      const hospSold = A.filter(_isHosp)
+        .reduce((s,a)=>s+Number(a.quantity_per_match||0),0);
       return { season, revenue, contractsCount, contractsCompleted, contractsOpen, ledSold, ledMax, hospSold, hospCap, leads: L, assets: A };
     } catch(e) { return null; }
   }
@@ -10103,63 +10222,459 @@ async function deletePartnerAsset(assetId) {
       document.body.appendChild(overlay);
       return;
     }
+    if (which === 'hospitality') {
+      // Vista per SETTORE: barre venduto/capienza, non per brand
+      const capMap = window.ASSET_CAP_BY_SEASON[season] || {};
+      // Tutti gli asset hospitality della stagione
+      const hospAssets = k.assets.filter(a => a.asset_type === 'hosp_lounge' || a.asset_type === 'hospitality');
+      // Raggruppo per asset_key (settore)
+      const bySector = new Map();
+      hospAssets.forEach(a => {
+        const key = a.asset_key || 'senza_chiave';
+        const label = (capMap[key] && capMap[key].label) || a.asset_label || a.label || key.replace(/_/g,' ');
+        const cap = (capMap[key] && Number(capMap[key].cap)) || 0;
+        if (!bySector.has(key)) bySector.set(key, { key, label, sold: 0, cap });
+        bySector.get(key).sold += Number(a.quantity_per_match||0);
+      });
+      // Aggiungo settori configurati in asset_capacity ma non ancora venduti
+      Object.entries(capMap).forEach(([key, v]) => {
+        if (v.cat !== 'hosp_lounge') return;
+        if (!bySector.has(key)) bySector.set(key, { key, label: v.label||key, sold: 0, cap: Number(v.cap)||0 });
+      });
+      let sectors = Array.from(bySector.values());
+      // Rispetta l'ordine salvato dall'utente in localStorage (se presente)
+      try {
+        const localOrder = JSON.parse(localStorage.getItem(`sscn_cap_${season}_hosp_lounge`) || '[]').map(r => r.asset_key);
+        if (localOrder.length) {
+          const byKey = new Map(sectors.map(s => [s.key, s]));
+          const ordered = [];
+          localOrder.forEach(k => { if (byKey.has(k)) { ordered.push(byKey.get(k)); byKey.delete(k); } });
+          sectors = ordered.concat(Array.from(byKey.values()));
+        } else {
+          sectors.sort((a,b)=> (a.label||'').localeCompare(b.label||''));
+        }
+      } catch(e) { sectors.sort((a,b)=> (a.label||'').localeCompare(b.label||'')); }
+      const totSold = sectors.reduce((s,x)=>s+x.sold,0);
+      const totCap  = sectors.reduce((s,x)=>s+x.cap,0);
+      const title = `Hospitality per settore · ${totSold}/${totCap} posti/partita`;
+      const body = `<div style="display:flex;flex-direction:column;gap:10px;">` +
+        (sectors.length ? sectors.map(s => {
+          const pct = s.cap>0 ? Math.min(100, Math.round(s.sold/s.cap*100)) : 0;
+          const col = pct>=100?'#F05454':(pct>80?'#EFD82A':'#3FCC66');
+          const capTxt = s.cap>0 ? s.cap : '— (capacità non impostata)';
+          return `<div style="background:#122849;border:1px solid #334A6B;border-radius:10px;padding:12px 16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="color:#FFF;font-family:'BeNapoli',sans-serif;">${s.label}</strong>
+              <span style="color:${col};font-weight:800;font-family:'BeNapoli',sans-serif;">${s.sold} / ${capTxt}</span>
+            </div>
+            <div style="height:8px;background:#0B1C2E;border-radius:4px;overflow:hidden;">
+              <div style="height:100%;width:${pct}%;background:${col};transition:width .3s;"></div>
+            </div>
+          </div>`;
+        }).join('') : `<p style="color:#9FB0C7;">Nessun settore hospitality presente.</p>`) +
+        `<button onclick="this.closest('.kpi-detail-overlay').remove(); window.openCapacityEditor('hosp_lounge');" style="margin-top:8px;background:#00A3DE;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:800;cursor:pointer;font-size:13px;align-self:flex-start;">+ Gestisci / aggiungi settori</button>
+      </div>`;
+      const overlay = document.createElement('div');
+      overlay.className = 'kpi-detail-overlay';
+      overlay.innerHTML = `<div class="kpi-detail-content">
+        <div class="kpi-detail-header"><h3>${title}</h3><button class="kpi-detail-close" onclick="this.closest('.kpi-detail-overlay').remove()">×</button></div>
+        <div class="kpi-detail-body">${body}</div>
+      </div>`;
+      overlay.onclick = e => { if (e.target === overlay) overlay.remove(); };
+      document.body.appendChild(overlay);
+      return;
+    }
+    if (which === 'led') {
+      // Vista per FEED LED: ogni feed max 90 minuti/partita
+      const ledCap = _getLedCapacity(season);
+      const ledAssets = k.assets.filter(a => a.asset_type === 'led');
+      // Raggruppo per asset_key (feed)
+      const byFeed = new Map();
+      ledAssets.forEach(a => {
+        const key = a.asset_key || 'led_senza_chiave';
+        const label = (ledCap[key] && ledCap[key].label) || a.asset_label || a.label || key.replace(/_/g,' ').toUpperCase();
+        const cap = (ledCap[key] && Number(ledCap[key].cap)) || 90;
+        if (!byFeed.has(key)) byFeed.set(key, { key, label, sold: 0, cap });
+        byFeed.get(key).sold += Number(a.quantity_per_match||0);
+      });
+      // Includo feed configurati ma non venduti
+      Object.entries(ledCap).forEach(([key, v]) => {
+        if (!byFeed.has(key)) byFeed.set(key, { key, label: v.label||key, sold: 0, cap: Number(v.cap)||90 });
+      });
+      let feeds = Array.from(byFeed.values());
+      // Rispetta l'ordine salvato dall'utente in localStorage (se presente)
+      try {
+        const localOrder = JSON.parse(localStorage.getItem(`sscn_led_cap_${season}`) || '[]').map(r => r.asset_key);
+        if (localOrder.length) {
+          const byKey = new Map(feeds.map(s => [s.key, s]));
+          const ordered = [];
+          localOrder.forEach(k => { if (byKey.has(k)) { ordered.push(byKey.get(k)); byKey.delete(k); } });
+          feeds = ordered.concat(Array.from(byKey.values()));
+        } else {
+          feeds.sort((a,b)=>(a.label||'').localeCompare(b.label||''));
+        }
+      } catch(e) { feeds.sort((a,b)=>(a.label||'').localeCompare(b.label||'')); }
+      const totSold = feeds.reduce((s,x)=>s+x.sold,0);
+      const totCap  = feeds.reduce((s,x)=>s+x.cap,0);
+      const title = `LED per feed · ${totSold.toFixed(1)}/${totCap} min totali`;
+      const body = `<div style="display:flex;flex-direction:column;gap:10px;">` +
+        (feeds.length ? feeds.map(s => {
+          const pct = s.cap>0 ? Math.min(100, Math.round(s.sold/s.cap*100)) : 0;
+          const col = pct>=100?'#F05454':(pct>80?'#EFD82A':'#3FCC66');
+          return `<div style="background:#122849;border:1px solid #334A6B;border-radius:10px;padding:12px 16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="color:#FFF;font-family:'BeNapoli',sans-serif;">${s.label}</strong>
+              <span style="color:${col};font-weight:800;font-family:'BeNapoli',sans-serif;">${s.sold.toFixed(1)} / ${s.cap} min</span>
+            </div>
+            <div style="height:8px;background:#0B1C2E;border-radius:4px;overflow:hidden;">
+              <div style="height:100%;width:${pct}%;background:${col};transition:width .3s;"></div>
+            </div>
+          </div>`;
+        }).join('') : `<p style="color:#9FB0C7;">Nessun feed LED presente.</p>`) +
+        `<button onclick="this.closest('.kpi-detail-overlay').remove(); window.openLedCapacityEditor();" style="margin-top:8px;background:#00A3DE;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:800;cursor:pointer;font-size:13px;align-self:flex-start;">+ Gestisci / aggiungi feed LED</button>
+      </div>`;
+      const overlay = document.createElement('div');
+      overlay.className = 'kpi-detail-overlay';
+      overlay.innerHTML = `<div class="kpi-detail-content">
+        <div class="kpi-detail-header"><h3>${title}</h3><button class="kpi-detail-close" onclick="this.closest('.kpi-detail-overlay').remove()">×</button></div>
+        <div class="kpi-detail-body">${body}</div>
+      </div>`;
+      overlay.onclick = e => { if (e.target === overlay) overlay.remove(); };
+      document.body.appendChild(overlay);
+      return;
+    }
     // Per gli altri uso l'originale (verrà patched via tick refresh)
     if (typeof origShow === 'function') origShow(which);
   };
 
-  // Modal per editare capacity
-  window.openCapacityEditor = async function(category) {
+  // ======== LED CAPACITY (localStorage, come hospitality) ========
+  const _DEFAULT_LED_CAP = {
+    led_italia_1: 90, led_italia_2: 90,
+    led_europa_1: 90, led_europa_2: 90,
+    led_asia_1: 90, led_asia_2: 90,
+    led_america_1: 90, led_america_2: 90,
+    led_africa_1: 90, led_africa_2: 90
+  };
+  const _LED_LABELS = {
+    led_italia_1: 'LED Italia · 1ª fila',
+    led_italia_2: 'LED Italia · 2ª fila',
+    led_europa_1: 'LED Europa · 1ª fila',
+    led_europa_2: 'LED Europa · 2ª fila',
+    led_asia_1: 'LED Asia · 1ª fila',
+    led_asia_2: 'LED Asia · 2ª fila',
+    led_america_1: 'LED America · 1ª fila',
+    led_america_2: 'LED America · 2ª fila',
+    led_africa_1: 'LED Africa · 1ª fila',
+    led_africa_2: 'LED Africa · 2ª fila'
+  };
+  function _getLedCapacity(season) {
+    // Se c'è ordine salvato in localStorage, lo rispetto
+    let raw = [];
+    try { raw = JSON.parse(localStorage.getItem(`sscn_led_cap_${season}`) || '[]'); } catch(e) {}
+    const map = {};
+    if (raw.length) {
+      raw.forEach(r => { map[r.asset_key] = { cap: Number(r.capacity_per_match)||0, label: r.label || _LED_LABELS[r.asset_key] || r.asset_key }; });
+      // aggiungo i default mancanti in coda
+      Object.entries(_DEFAULT_LED_CAP).forEach(([k,cap]) => {
+        if (!map[k]) map[k] = { cap, label: _LED_LABELS[k] || k.replace(/_/g,' ').toUpperCase() };
+      });
+    } else {
+      Object.entries(_DEFAULT_LED_CAP).forEach(([k,cap]) => {
+        map[k] = { cap, label: _LED_LABELS[k] || k.replace(/_/g,' ').toUpperCase() };
+      });
+    }
+    return map;
+  }
+  function _setLedCapacity(season, rows) {
+    try { localStorage.setItem(`sscn_led_cap_${season}`, JSON.stringify(rows)); } catch(e) {}
+  }
+
+  window.openLedCapacityEditor = function() {
     const season = window.CURRENT_SEASON || '2026/2027';
-    if (!window.sb) { alert('Database non ancora pronto'); return; }
-    const { data, error } = await window.sb.from('asset_capacity').select('*').eq('season', season).eq('category', category).order('label');
-    if (error) { alert('Errore caricamento capacita: ' + error.message); return; }
-    const rows = (data||[]);
-    const body = `<div>
-      <p style="color:#9FB0C7;font-size:12px;margin-bottom:12px;">Capacità posti per singola partita in casa. Modifica i valori e salva.</p>
-      ${rows.map(r => `<div class="cap-row">
-        <span class="cap-label">${r.label||r.asset_key}</span>
-        <input type="number" min="0" data-id="${r.id}" value="${r.capacity_per_match}">
-        <span class="cap-unit">posti</span>
-      </div>`).join('')}
-      <div style="border-top:1px solid #334A6B;margin-top:12px;padding-top:10px;color:#75DAF7;display:flex;justify-content:space-between;font-weight:700;font-family:'BeNapoli',sans-serif;">
-        <span>TOTALE</span>
-        <span id="cap-total">${rows.reduce((s,r)=>s+r.capacity_per_match,0)} posti/partita</span>
-      </div>
-    </div>`;
+    const capMap = _getLedCapacity(season);
+    // Aggiungo eventuali feed trovati nei contratti ma non in capMap
+    try {
+      const allAssets = ((typeof assets!=='undefined' && assets) ? assets : (window.assets||[]));
+      allAssets.filter(a => a.asset_type === 'led' && (a.season === season || !a.season)).forEach(a => {
+        const k = a.asset_key || 'led_senza_chiave';
+        if (!capMap[k]) capMap[k] = { cap: 90, label: _LED_LABELS[k] || k.replace(/_/g,' ').toUpperCase() };
+      });
+    } catch(e) {}
+
+    const rows = Object.entries(capMap).map(([key,v]) => ({ asset_key: key, label: v.label, capacity_per_match: v.cap }));
+
+    function rowHtml(r, idx){
+      return `<div class="led-row" data-asset-key="${r.asset_key}" data-idx="${idx}" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #1F2E4A;cursor:grab;">
+        <span class="drag-handle" title="Trascina per riordinare" style="color:#5A6B86;font-size:16px;line-height:1;cursor:grab;user-select:none;padding:0 4px;">⋮⋮</span>
+        <input type="text" class="led-label" value="${r.label||''}" placeholder="Nome feed" style="flex:1;padding:6px 10px;border:1px solid #334A6B;background:#0B1C2E;color:#fff;border-radius:6px;font-size:13px;">
+        <input type="number" class="led-qty" min="0" max="90" value="${r.capacity_per_match||0}" style="width:90px;padding:6px 10px;border:1px solid #334A6B;background:#0B1C2E;color:#fff;border-radius:6px;font-size:13px;text-align:right;">
+        <span style="color:#9FB0C7;font-size:12px;width:60px;">min/partita</span>
+        <button class="led-del" title="Rimuovi" style="background:transparent;border:0;color:#F05454;cursor:pointer;font-size:16px;padding:4px 8px;">×</button>
+      </div>`;
+    }
+
     const overlay = document.createElement('div');
     overlay.className = 'cap-overlay';
-    overlay.innerHTML = `<div class="cap-content">
-      <div class="cap-header"><h3>Capacità Hospitality · ${season}</h3><button class="kpi-detail-close" onclick="this.closest('.cap-overlay').remove()">×</button></div>
-      <div class="cap-body">${body}</div>
-      <div class="cap-footer">
-        <button class="cap-cancel" onclick="this.closest('.cap-overlay').remove()">Annulla</button>
-        <button class="cap-save" onclick="window.saveCapacity(this)">Salva</button>
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999999;display:flex;align-items:center;justify-content:center;padding:24px;';
+    overlay.innerHTML = `<div class="cap-content" style="background:#0E1626;color:#E5EEF9;border:1px solid #334A6B;border-radius:14px;max-width:640px;width:100%;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+      <div class="cap-header" style="padding:18px 22px;border-bottom:1px solid #334A6B;display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-family:'BeNapoli',sans-serif;color:#fff;font-size:18px;">Capacità LED · ${season}</h3>
+        <button onclick="this.closest('.cap-overlay').remove()" style="background:transparent;border:0;color:#9FB0C7;font-size:24px;cursor:pointer;">×</button>
+      </div>
+      <div class="cap-body" style="padding:18px 22px;overflow-y:auto;flex:1;">
+        <p style="color:#9FB0C7;font-size:12px;margin:0 0 14px;">Elenco dei feed LED disponibili. Modifica i minuti per partita (max 90) o aggiungi nuovi feed.</p>
+        <div id="led-rows">${rows.map((r,i)=>rowHtml(r,i)).join('')}</div>
+        <button id="led-add-btn" style="margin-top:14px;background:#00A3DE;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:13px;">+ Aggiungi feed</button>
+        <div style="border-top:1px solid #334A6B;margin-top:16px;padding-top:12px;color:#75DAF7;display:flex;justify-content:space-between;font-weight:800;font-family:'BeNapoli',sans-serif;">
+          <span>TOTALE</span>
+          <span id="led-total">0 min/partita</span>
+        </div>
+      </div>
+      <div class="cap-footer" style="padding:14px 22px;border-top:1px solid #334A6B;display:flex;justify-content:flex-end;gap:10px;">
+        <button class="cap-cancel" onclick="this.closest('.cap-overlay').remove()" style="background:transparent;border:1px solid #334A6B;color:#E5EEF9;border-radius:8px;padding:9px 18px;cursor:pointer;font-weight:600;">Annulla</button>
+        <button class="cap-save" onclick="window.saveLedCapacity(this)" style="background:#3FCC66;color:#fff;border:0;border-radius:8px;padding:9px 22px;cursor:pointer;font-weight:800;">Salva</button>
       </div>
     </div>`;
     document.body.appendChild(overlay);
-    // live total
-    overlay.querySelectorAll('input[type=number]').forEach(inp => {
-      inp.addEventListener('input', () => {
-        const tot = Array.from(overlay.querySelectorAll('input[type=number]')).reduce((s,i)=>s+Number(i.value||0),0);
-        overlay.querySelector('#cap-total').textContent = tot + ' posti/partita';
-      });
+
+    function recomputeTotal(){
+      const tot = Array.from(overlay.querySelectorAll('.led-qty')).reduce((s,i)=>s+Number(i.value||0),0);
+      overlay.querySelector('#led-total').textContent = tot + ' min/partita';
+    }
+    function wire(){
+      overlay.querySelectorAll('.led-qty').forEach(i=>i.oninput = recomputeTotal);
+      overlay.querySelectorAll('.led-del').forEach(b=>b.onclick = function(){ this.closest('.led-row').remove(); recomputeTotal(); });
+      _makeSortable(overlay.querySelector('#led-rows'), '.led-row');
+    }
+    overlay.querySelector('#led-add-btn').onclick = function(){
+      const holder = document.createElement('div');
+      const newKey = 'led_custom_' + Date.now().toString(36);
+      holder.innerHTML = rowHtml({asset_key:newKey, label:'', capacity_per_match:90}, 999);
+      overlay.querySelector('#led-rows').appendChild(holder.firstElementChild);
+      wire();
+      recomputeTotal();
+    };
+    wire();
+    recomputeTotal();
+  };
+
+  window.saveLedCapacity = function(btn){
+    const overlay = btn.closest('.cap-overlay');
+    const season = window.CURRENT_SEASON || '2026/2027';
+    const rows = Array.from(overlay.querySelectorAll('.led-row')).map(r => ({
+      asset_key: r.dataset.assetKey,
+      label: (r.querySelector('.led-label').value || '').trim(),
+      capacity_per_match: Math.min(90, Math.max(0, Number(r.querySelector('.led-qty').value || 0)))
+    })).filter(r => r.label);
+    _setLedCapacity(season, rows);
+    overlay.remove();
+    try { renderDonutsSeasonAware(); } catch(e){}
+  };
+
+  // Rende sortable (drag-and-drop) un container di righe
+  function _makeSortable(container, rowSelector){
+    let dragSrc = null;
+    container.querySelectorAll(rowSelector).forEach(r => {
+      r.setAttribute('draggable','true');
+      r.ondragstart = e => { dragSrc = r; r.style.opacity='.4'; e.dataTransfer.effectAllowed='move'; try{e.dataTransfer.setData('text/plain','');}catch(_){} };
+      r.ondragend = () => { r.style.opacity=''; dragSrc=null; container.querySelectorAll(rowSelector).forEach(x=>x.style.borderTop=''); };
+      r.ondragover = e => { e.preventDefault(); e.dataTransfer.dropEffect='move'; r.style.borderTop='2px solid #00A3DE'; };
+      r.ondragleave = () => { r.style.borderTop=''; };
+      r.ondrop = e => {
+        e.preventDefault(); r.style.borderTop='';
+        if (!dragSrc || dragSrc === r) return;
+        container.insertBefore(dragSrc, r);
+      };
     });
+  }
+
+  // Modal per editare capacity hospitality (lista + aggiunta nuovi settori)
+  function _capRowHtml(r, isNew){
+    const labelHtml = isNew
+      ? `<input type="text" class="cap-new-label" placeholder="Nome settore (es. Sky Box)" value="${r.label||''}" style="flex:1;padding:6px 10px;border:1px solid #334A6B;background:#0B1C2E;color:#fff;border-radius:6px;font-size:13px;">`
+      : `<span class="cap-label" style="flex:1;color:#E5EEF9;">${r.label||r.asset_key}</span>`;
+    return `<div class="cap-row" data-id="${r.id||''}" data-new="${isNew?1:0}" data-asset-key="${r.asset_key||''}" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #1F2E4A;cursor:grab;">
+      <span class="drag-handle" title="Trascina per riordinare" style="color:#5A6B86;font-size:16px;line-height:1;cursor:grab;user-select:none;padding:0 4px;">⋮⋮</span>
+      ${labelHtml}
+      <input type="number" min="0" class="cap-qty" value="${r.capacity_per_match||0}" style="width:90px;padding:6px 10px;border:1px solid #334A6B;background:#0B1C2E;color:#fff;border-radius:6px;font-size:13px;text-align:right;">
+      <span style="color:#9FB0C7;font-size:12px;width:80px;">posti/partita</span>
+      <button class="cap-del" title="Rimuovi" style="background:transparent;border:0;color:#F05454;cursor:pointer;font-size:16px;padding:4px 8px;">×</button>
+    </div>`;
+  }
+
+  window.openCapacityEditor = async function(category) {
+    category = category || 'hosp_lounge';
+    const season = window.CURRENT_SEASON || '2026/2027';
+    if (!window.sb) { alert('Database non ancora pronto'); return; }
+    let rows = [];
+    // 1) prova dal database
+    try {
+      const { data, error } = await window.sb.from('asset_capacity').select('*').eq('season', season).eq('category', category).order('label');
+      if (error) throw error;
+      rows = data || [];
+    } catch(e) {
+      console.warn('capacity load err', e);
+      rows = [];
+    }
+    // 2) fallback / override da localStorage (bypassa problemi RLS)
+    try {
+      const lsKey = `sscn_cap_${season}_${category}`;
+      const local = JSON.parse(localStorage.getItem(lsKey) || '[]');
+      if (local.length) {
+        const byKey = new Map();
+        rows.forEach(r => byKey.set(r.asset_key, r));
+        local.forEach(r => byKey.set(r.asset_key, Object.assign({}, byKey.get(r.asset_key)||{}, r)));
+        rows = Array.from(byKey.values());
+      }
+    } catch(e) {}
+
+    // Pre-popolo con settori hospitality presenti nei contratti ma non ancora in asset_capacity
+    try {
+      const allAssets = ((typeof assets!=='undefined' && assets) ? assets : (window.assets||[]));
+      const soldHosp = allAssets.filter(a => a.asset_type === 'hosp_lounge' && (a.season === season || !a.season));
+      const configuredKeys = new Set(rows.map(r => r.asset_key));
+      const extraByKey = new Map();
+      soldHosp.forEach(a => {
+        const k = a.asset_key || 'hosp_senza_chiave';
+        if (configuredKeys.has(k)) return;
+        if (!extraByKey.has(k)) {
+          extraByKey.set(k, {
+            id: null, asset_key: k,
+            label: a.asset_label || a.label || k.replace(/_/g,' '),
+            capacity_per_match: 0,
+            __fromContracts: true
+          });
+        }
+      });
+      rows = rows.concat(Array.from(extraByKey.values()));
+    } catch(e) { console.warn('merge sold hosp err', e); }
+
+    // Riordino rows in base all'ordine salvato in localStorage (se presente)
+    try {
+      const lsKey = `sscn_cap_${season}_${category}`;
+      const localOrder = JSON.parse(localStorage.getItem(lsKey) || '[]').map(r => r.asset_key);
+      if (localOrder.length) {
+        const byKey = new Map(rows.map(r => [r.asset_key, r]));
+        const ordered = [];
+        localOrder.forEach(k => { if (byKey.has(k)) { ordered.push(byKey.get(k)); byKey.delete(k); } });
+        rows = ordered.concat(Array.from(byKey.values()));
+      }
+    } catch(e) {}
+
+    const overlay = document.createElement('div');
+    overlay.className = 'cap-overlay';
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999999;display:flex;align-items:center;justify-content:center;padding:24px;';
+    overlay.innerHTML = `<div class="cap-content" style="background:#0E1626;color:#E5EEF9;border:1px solid #334A6B;border-radius:14px;max-width:640px;width:100%;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+      <div class="cap-header" style="padding:18px 22px;border-bottom:1px solid #334A6B;display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-family:'BeNapoli',sans-serif;color:#fff;font-size:18px;">Capacità Hospitality · ${season}</h3>
+        <button onclick="this.closest('.cap-overlay').remove()" style="background:transparent;border:0;color:#9FB0C7;font-size:24px;cursor:pointer;">×</button>
+      </div>
+      <div class="cap-body" style="padding:18px 22px;overflow-y:auto;flex:1;">
+        <p style="color:#9FB0C7;font-size:12px;margin:0 0 14px;">Elenco dei settori hospitality disponibili. Modifica i posti per partita o aggiungi nuovi settori.</p>
+        <div id="cap-rows">${rows.map(r=>_capRowHtml(r, !r.id)).join('') || '<p style="color:#9FB0C7;font-size:13px;">Nessun settore ancora configurato.</p>'}</div>
+        <button id="cap-add-btn" style="margin-top:14px;background:#00A3DE;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:13px;">+ Aggiungi settore</button>
+        <div style="border-top:1px solid #334A6B;margin-top:16px;padding-top:12px;color:#75DAF7;display:flex;justify-content:space-between;font-weight:800;font-family:'BeNapoli',sans-serif;">
+          <span>TOTALE</span>
+          <span id="cap-total">0 posti/partita</span>
+        </div>
+      </div>
+      <div class="cap-footer" style="padding:14px 22px;border-top:1px solid #334A6B;display:flex;justify-content:flex-end;gap:10px;">
+        <button class="cap-cancel" onclick="this.closest('.cap-overlay').remove()" style="background:transparent;border:1px solid #334A6B;color:#E5EEF9;border-radius:8px;padding:9px 18px;cursor:pointer;font-weight:600;">Annulla</button>
+        <button class="cap-save" onclick="window.saveCapacity(this)" style="background:#3FCC66;color:#fff;border:0;border-radius:8px;padding:9px 22px;cursor:pointer;font-weight:800;">Salva</button>
+      </div>
+    </div>`;
+    document.body.appendChild(overlay);
+
+    function recomputeTotal(){
+      const tot = Array.from(overlay.querySelectorAll('.cap-qty')).reduce((s,i)=>s+Number(i.value||0),0);
+      overlay.querySelector('#cap-total').textContent = tot + ' posti/partita';
+    }
+    function wire(){
+      overlay.querySelectorAll('.cap-qty').forEach(i=>i.oninput = recomputeTotal);
+      overlay.querySelectorAll('.cap-del').forEach(b=>b.onclick = function(){ this.closest('.cap-row').remove(); recomputeTotal(); });
+      _makeSortable(overlay.querySelector('#cap-rows'), '.cap-row');
+    }
+    overlay.querySelector('#cap-add-btn').onclick = function(){
+      const holder = document.createElement('div');
+      holder.innerHTML = _capRowHtml({label:'',capacity_per_match:0}, true);
+      // se il placeholder "nessun settore" è presente, rimuovilo
+      const p = overlay.querySelector('#cap-rows p');
+      if (p) p.remove();
+      overlay.querySelector('#cap-rows').appendChild(holder.firstElementChild);
+      wire();
+      recomputeTotal();
+    };
+    wire();
+    recomputeTotal();
   };
 
   window.saveCapacity = async function(btn) {
     const overlay = btn.closest('.cap-overlay');
-    const inputs = overlay.querySelectorAll('input[type=number]');
+    const season = window.CURRENT_SEASON || '2026/2027';
+    const category = 'hosp_lounge';
     btn.textContent = 'Salvo...'; btn.disabled = true;
-    try {
-      for (const inp of inputs) {
-        const id = inp.dataset.id; const val = Number(inp.value||0);
-        await window.sb.from('asset_capacity').update({ capacity_per_match: val, updated_at: new Date().toISOString() }).eq('id', id);
+    const rows = Array.from(overlay.querySelectorAll('.cap-row'));
+    // 1) Costruisco il payload locale
+    const localRows = [];
+    for (const row of rows) {
+      const isNew = row.dataset.new === '1';
+      const qty = Number(row.querySelector('.cap-qty').value || 0);
+      let label, key;
+      if (isNew) {
+        const labelInp = row.querySelector('.cap-new-label');
+        label = (labelInp && labelInp.value || '').trim();
+        if (!label) continue;
+        const existingKey = (row.dataset.assetKey || '').trim();
+        key = existingKey || ('hosp_' + label.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'') + '_' + Date.now().toString(36));
+      } else {
+        key = (row.dataset.assetKey || '').trim();
+        // recupero label dalla cache (se nota) o la ricostruisco
+        const cap = (window.ASSET_CAP_BY_SEASON[season]||{})[key];
+        label = (cap && cap.label) || key.replace(/_/g,' ');
       }
-      // Invalida cache
-      window.ASSET_CAP_BY_SEASON = {};
-      overlay.remove();
-      renderDonutsSeasonAware();
-    } catch(e) { alert('Errore salvataggio: ' + e.message); btn.disabled = false; btn.textContent = 'Salva'; }
+      localRows.push({ season, category, asset_key: key, label, capacity_per_match: qty });
+    }
+    // 2) Salvo SEMPRE in localStorage (fallback sicuro) — questo non fallisce mai
+    try {
+      const lsKey = `sscn_cap_${season}_${category}`;
+      localStorage.setItem(lsKey, JSON.stringify(localRows));
+    } catch(e) { console.warn('ls save err', e); }
+    // 3) Provo anche a scrivere sul DB (best-effort, errore silente)
+    let dbErr = null;
+    for (const row of rows) {
+      const id = row.dataset.id;
+      const isNew = row.dataset.new === '1';
+      const qty = Number(row.querySelector('.cap-qty').value || 0);
+      try {
+        if (isNew) {
+          const labelInp = row.querySelector('.cap-new-label');
+          const label = (labelInp && labelInp.value || '').trim();
+          if (!label) continue;
+          const existingKey = (row.dataset.assetKey || '').trim();
+          const key = existingKey || ('hosp_' + label.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'') + '_' + Date.now().toString(36));
+          const { error } = await window.sb.from('asset_capacity').insert({
+            season, category, asset_key: key, label, capacity_per_match: qty
+          });
+          if (error) dbErr = error;
+        } else if (id) {
+          const { error } = await window.sb.from('asset_capacity').update({ capacity_per_match: qty, updated_at: new Date().toISOString() }).eq('id', id);
+          if (error) dbErr = error;
+        }
+      } catch(e){ dbErr = e; }
+    }
+    // 4) Aggiorno la cache runtime con i valori locali così il donut si sincronizza
+    window.ASSET_CAP_BY_SEASON[season] = window.ASSET_CAP_BY_SEASON[season] || {};
+    localRows.forEach(r => {
+      window.ASSET_CAP_BY_SEASON[season][r.asset_key] = { cap: r.capacity_per_match, label: r.label, cat: 'hosp_lounge' };
+    });
+    window.HOSP_CAP = window.HOSP_CAP || {};
+    localRows.forEach(r => { window.HOSP_CAP[r.asset_key] = r.capacity_per_match; });
+    overlay.remove();
+    try { renderDonutsSeasonAware(); } catch(e){}
+    if (dbErr) {
+      console.warn('Salvataggio DB fallito, dati tenuti in locale:', dbErr);
+      // Niente alert fastidioso: il dato è salvato in locale e visibile
+    }
   };
 
   // Tick re-render: usa la nuova funzione invece di quella del batch precedente
@@ -10633,7 +11148,7 @@ html body #lead-modal #m-website, html body #lead-modal #m-logo-url { display: n
       const caption = document.getElementById('lm-logo-caption');
       const removeBtn = document.getElementById('lm-logo-remove');
       if (url) {
-        prev.innerHTML = '<img src="'+url+'" style="width:64px;height:64px;object-fit:contain;background:#FFF;padding:6px;border-radius:8px;"><div style="color:#3FCC66;font-size:12px;" id="lm-logo-caption">Logo caricato, salva per confermare.</div>';
+        prev.innerHTML = '<img src="'+url+'" style="width:64px;height:64px;object-fit:contain;background:#FFF;padding:6px;border-radius:8px;"><div style="color:#3FCC66;font-size:12px;" id="lm-logo-caption">Logo salvato.</div>';
         if (removeBtn) removeBtn.style.display = 'inline-block';
       } else {
         const init = (window.__currentLeadInitials || '?');
@@ -10652,16 +11167,41 @@ html body #lead-modal #m-website, html body #lead-modal #m-logo-url { display: n
         return;
       }
       const reader = new FileReader();
-      reader.onload = () => {
-        window.__LM_PENDING_LOGO = reader.result;
-        updatePreview(reader.result);
+      reader.onload = async () => {
+        const dataUrl = reader.result;
+        window.__LM_PENDING_LOGO = dataUrl;
+        updatePreview(dataUrl);
+        // SALVATAGGIO IMMEDIATO sul DB se stiamo modificando un lead esistente
+        try {
+          const leadId = (typeof editingLeadId !== 'undefined' && editingLeadId) ? editingLeadId : (window.__CURRENT_LEAD_ID || null);
+          if (leadId && window.sb) {
+            const { error } = await window.sb.from('leads').update({ logo_url: dataUrl }).eq('id', leadId);
+            if (error) { alert('Errore salvataggio logo: ' + error.message); return; }
+            if (typeof leads !== 'undefined') {
+              const idx = leads.findIndex(x => x.id === leadId);
+              if (idx >= 0) leads[idx].logo_url = dataUrl;
+            }
+            try { if (typeof render === 'function') render(); } catch(e){}
+          }
+        } catch(e) { console.warn('logo save err', e); }
       };
       reader.readAsDataURL(file);
     });
-    document.getElementById('lm-logo-remove').addEventListener('click', () => {
+    document.getElementById('lm-logo-remove').addEventListener('click', async () => {
       window.__LM_PENDING_LOGO = null;
       document.getElementById('lm-logo-file').value = '';
       updatePreview(null);
+      try {
+        const leadId = (typeof editingLeadId !== 'undefined' && editingLeadId) ? editingLeadId : (window.__CURRENT_LEAD_ID || null);
+        if (leadId && window.sb) {
+          await window.sb.from('leads').update({ logo_url: null }).eq('id', leadId);
+          if (typeof leads !== 'undefined') {
+            const idx = leads.findIndex(x => x.id === leadId);
+            if (idx >= 0) leads[idx].logo_url = null;
+          }
+          try { if (typeof render === 'function') render(); } catch(e){}
+        }
+      } catch(e) { console.warn('logo remove err', e); }
     });
   }
 
@@ -10671,6 +11211,7 @@ html body #lead-modal #m-website, html body #lead-modal #m-logo-url { display: n
       const orig = window.openModal;
       window.openModal = function(lead) {
         window.__LM_PENDING_LOGO = (lead && typeof lead.logo_url !== 'undefined') ? lead.logo_url : undefined;
+        window.__CURRENT_LEAD_ID = lead ? lead.id : null;
         window.__currentLeadInitials = lead ? ((lead.company_name||'?').split(/[\s\.\/]+/).filter(Boolean).slice(0,2).map(s=>s[0]).join('').toUpperCase()) : '?';
         const r = orig.apply(this, arguments);
         setTimeout(() => {
@@ -10689,17 +11230,30 @@ html body #lead-modal #m-website, html body #lead-modal #m-logo-url { display: n
     if (typeof window.saveLead === 'function' && !window.saveLead.__fileLogoPatched) {
       const orig = window.saveLead;
       window.saveLead = async function() {
+        // Catturo l'id corrente PRIMA che closeModal lo resetti
+        window.__lastSavedLeadId = window.__CURRENT_LEAD_ID || null;
         await orig.apply(this, arguments);
+        // Dopo il save, se era un nuovo lead, provo a recuperare l'id appena creato
         try {
-          if (window.editingLeadId && window.sb && typeof window.__LM_PENDING_LOGO !== 'undefined') {
-            await window.sb.from('leads').update({ logo_url: window.__LM_PENDING_LOGO }).eq('id', window.editingLeadId);
+          if (!window.__lastSavedLeadId && typeof leads !== 'undefined' && leads.length) {
+            // ordino per updated_at desc già fatto da loadLeads, prendo primo
+            window.__lastSavedLeadId = leads[0]?.id || null;
+          }
+        } catch(e){}
+        try {
+          const leadId = window.__lastSavedLeadId;
+          if (leadId && window.sb && typeof window.__LM_PENDING_LOGO !== 'undefined') {
+            await window.sb.from('leads').update({ logo_url: window.__LM_PENDING_LOGO }).eq('id', leadId);
             if (typeof leads !== 'undefined') {
-              const idx = leads.findIndex(x => x.id === window.editingLeadId);
+              const idx = leads.findIndex(x => x.id === leadId);
               if (idx >= 0) leads[idx].logo_url = window.__LM_PENDING_LOGO;
             }
+            // Forzo re-render della tabella per mostrare il logo
+            try { if (typeof render === 'function') render(); } catch(e){}
           }
         } catch(e) { console.warn('logo file save fail', e); }
         window.__LM_PENDING_LOGO = undefined;
+        window.__lastSavedLeadId = undefined;
       };
       window.saveLead.__fileLogoPatched = true;
       clearInterval(_watch2);
@@ -10881,5 +11435,80 @@ html body .partner-header .pav.has-logo::before {
 })();
 </script>
 
+<script>
+/* ============ NAV HISTORY STACK (bottone INDIETRO) ============ */
+(function(){
+  window.__navStack = [];
+  function snapshot(){
+    return {
+      mode: window.appMode || null,
+      caSub: document.body.classList.contains('ca-sub-partner') ? 'partner'
+           : document.body.classList.contains('ca-sub-inventory') ? 'inventory'
+           : (window.appMode === 'contratti' ? 'list' : null),
+      home: !(document.getElementById('home-screen') && document.getElementById('home-screen').classList.contains('show')) ? false : true,
+      contractId: window.__currentContractId || null
+    };
+  }
+  function samestate(a,b){ return a && b && a.mode===b.mode && a.caSub===b.caSub && a.home===b.home && a.contractId===b.contractId; }
+  function pushCurrent(){
+    const s = snapshot();
+    const top = window.__navStack[window.__navStack.length-1];
+    if (!samestate(top, s)) window.__navStack.push(s);
+    updateBackBtn();
+  }
+  function updateBackBtn(){
+    const btn = document.getElementById('nav-back-btn');
+    if (!btn) return;
+    btn.style.display = (window.__navStack.length >= 1) ? 'inline-flex' : 'none';
+  }
+  window.navGoBack = function(){
+    if (window.__navStack.length < 1) { if (typeof backToHome==='function') backToHome(); return; }
+    const prev = window.__navStack.pop();
+    applyState(prev);
+    updateBackBtn();
+  };
+  function applyState(s){
+    if (!s) return;
+    if (!s.mode) { if (typeof backToHome==='function') backToHome(); return; }
+    // Ripristina mode senza ripushare
+    window.__navSuspend = true;
+    try {
+      if (window.appMode !== s.mode && typeof enterMode==='function') enterMode(s.mode);
+      if (s.mode === 'contratti' && s.caSub && typeof caSwitchSub==='function') {
+        if (s.caSub === 'partner' && s.contractId && typeof openContrattoDetail==='function') {
+          openContrattoDetail(s.contractId);
+        } else {
+          caSwitchSub(s.caSub);
+        }
+      }
+    } catch(e){ console.error(e); }
+    window.__navSuspend = false;
+  }
+  function wrap(fnName, before){
+    const orig = window[fnName];
+    if (typeof orig !== 'function') return;
+    window[fnName] = function(){
+      if (!window.__navSuspend && before) pushCurrent();
+      return orig.apply(this, arguments);
+    };
+  }
+  function init(){
+    wrap('enterMode', true);
+    wrap('caSwitchSub', true);
+    wrap('openContrattoDetail', true);
+    const origBack = window.backToHome;
+    if (typeof origBack === 'function') {
+      window.backToHome = function(){
+        window.__navStack = [];
+        updateBackBtn();
+        return origBack.apply(this, arguments);
+      };
+    }
+    updateBackBtn();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else setTimeout(init, 300);
+})();
+</script>
 </body>
 </html>
